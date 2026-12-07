@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Biblioteca Ambulante · Libros disponibles</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--fg:#1F2A44;--mut:#5B6475;--line:#E3E6EC;--card:#F4F6FA;--j:#0E7C8B;--a:#D63A62;--i:#B8700A;--n:#2F7A49;--star:#F5A800;--hero:#1F2A44;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12161F;--fg:#ECEFF6;--mut:#A3ACBF;--line:#2A3142;--card:#1A2030;--j:#2BB3C4;--a:#F0698A;--i:#F0A33A;--n:#5CB57A;--hero:#1B2236;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#12161F;--fg:#ECEFF6;--mut:#A3ACBF;--line:#2A3142;--card:#1A2030;--j:#2BB3C4;--a:#F0698A;--i:#F0A33A;--n:#5CB57A;--hero:#1B2236;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.hero{background:var(--hero);color:#fff;padding:28px 20px 22px;border-radius:0 0 22px 22px;max-width:960px;margin:0 auto}
+.hero small{color:#F2A541;font:600 12px Poppins,system-ui,sans-serif;letter-spacing:.08em}
+.hero h1{margin:6px 0 4px;font:700 clamp(28px,7vw,44px)/1.1 Poppins,system-ui,sans-serif}
+.hero p{margin:0;color:#D8DCE6}
+main{max-width:960px;margin:0 auto;padding:16px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#q{flex:1 1 220px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg);font:inherit}
+.chip,.btn{border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:999px;padding:7px 13px;font:inherit;font-size:14px;cursor:pointer}
+.chip.on,.btn.pri{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.btn:disabled{opacity:.45;cursor:default}
+#chips{display:flex;flex-wrap:wrap;gap:6px;width:100%}
+.legend{color:var(--mut);font-size:14px;margin:12px 0}
+.st{color:var(--star)}.dot{color:var(--c,var(--mut))}
+.mk{font-style:normal;width:18px;flex:none;text-align:center;line-height:1.3}
+.sec{margin:22px 0;--c:var(--j)}
+.sec h2{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 8px;padding-bottom:6px;border-bottom:3px solid var(--c);color:var(--c);font:700 19px Poppins,system-ui,sans-serif}
+.sec h2 span{font:500 13px system-ui,sans-serif;color:var(--mut)}
+.grid{columns:2 320px;column-gap:28px}
+.it{display:flex;gap:8px;padding:7px 0;border-bottom:1px solid var(--line);break-inside:avoid}
+.t{font-weight:600}.s{color:var(--mut);font-size:14px}
+.lg{font:700 11px Poppins,system-ui,sans-serif;color:var(--c)}
+.ac{margin-left:auto;display:flex;gap:4px}.ac button{border:0;background:var(--card);color:var(--fg);border-radius:8px;width:30px;height:30px;cursor:pointer}
+.empty{color:var(--mut);padding:20px 0}
+#admin{margin-top:14px;padding:12px;background:var(--card);border-radius:14px}
+#edp{margin-top:10px;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+#edp input[type=text],#edp select{padding:9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);font:inherit;min-width:0}
+#msg{color:var(--mut);font-size:14px;margin:8px 0 0}
+@media print{.bar,#admin{display:none}.hero{border-radius:0}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style></head><body>
+<header class="hero"><small>LIBROS DISPONIBLES PARA LEER</small><h1>Biblioteca Ambulante</h1><p id="count"></p></header>
+<main>
+<div class="bar"><input id="q" type="search" placeholder="Buscar por título, autor o género"><div id="chips"></div>
+<label><input type="checkbox" id="x"> Solo los de intercambio</label></div>
+<p class="legend"><span class="st">★</span> Disponible para intercambio &nbsp;·&nbsp; <span>●</span> Disponible para leer</p>
+<div id="admin" hidden>
+<button class="btn pri" id="tog">Editar catálogo</button>
+<div id="edp" hidden>
+<select id="fs"><option value="j">Juvenil</option><option value="a">Joven adulto</option><option value="i">Idiomas</option><option value="n">Naturaleza</option></select>
+<input type="text" id="ft" placeholder="Título"><input type="text" id="fa" placeholder="Autor/a">
+<input type="text" id="fg" placeholder="Género"><select id="fl"><option value="">Sin idioma</option><option>EN</option><option>FR</option></select>
+<label><input type="checkbox" id="fx" checked> ★ Intercambio</label>
+<button class="btn" id="save">Añadir libro</button>
+<button class="btn pri" id="pub" disabled>Publicar cambios</button>
+<button class="btn" id="dis">Descartar</button>
+</div><p id="msg"></p></div>
+<div id="list"></div>
+</main>
+<script type="application/json" id="data">[["j","Reinos de cristal","Iria G. Parente y Selene M. Pascual","Fantasía / Ciencia ficción",0],["j","La flor y la muerte","Iria G. Parente y Selene M. Pascual","Fantasía oscura / Romance",0],["j","Este destino cruel","Kalynn Bayron","Fantasía urbana / Retelling",1],["j","Eclipse","Stephenie Meyer","Fantasía paranormal / Romance",1],["j","Ciudad de cenizas","Cassandra Clare","Fantasía urbana",1],["j","Prueba de hierro","Holly Black y Cassandra Clare","Fantasía / Magia",1],["j","El imperio del sueño","Laura Tárraga","Fantasía / Distopía",1],["j","Los seis signos de la luz","Susan Cooper","Fantasía épica",1],["j","Kalambu: Primera partida","Bruno Puelles","Fantasía / Aventuras",1],["j","Vampiratas","Justin Somper","Fantasía / Aventuras",1],["j","Elliot Tomclyde","Joaquín Londáiz Montiel","Aventuras / Misterio",1],["j","La frontera invisible","Juan Manuel Gisbert","Misterio / Intriga",1],["j","El caso de la cofradía","Ramón Acín","Misterio / Intriga",1],["j","Si decido quedarme","Gayle Forman","Drama contemporáneo / Romance",1],["j","Las aventuras de Huckleberry Finn","Mark Twain","Clásico / Aventuras",1],["j","Robinson Crusoe","Daniel Defoe","Clásico / Aventuras",1],["j","One Piece","Eiichiro Oda","Manga Shōnen / Aventuras",1],["j","Armamento Alquimista","Nobuhiro Watsuki","Manga Shōnen / Acción",1],["j","Dr. Slump (Tomos 1 y 2)","Akira Toriyama","Manga Shōnen / Humor",1],["j","El Silbido del Abismo","Emma Gálvez Pastor","Fantasía contemporánea",1],["j","La mano izquierda","Isaac Palmiola","Thriller juvenil / Intriga política",1],["j","La caída","Empar Fernández","Novela negra juvenil / Misterio",1],["j","Más allá del límite","Antonio Iturbe","Ciencia ficción / Thriller juvenil",1],["j","Dark Street","Sofía Rhei","Terror juvenil / Fantasía",1],["j","El hielo (Explorando la torre 2)","Kaos (Juan Bermúdez)","Fantasía ilustrada / Aventuras",1],["j","El Krampus","Editorial Kaudal","Folclore / Terror juvenil",1],["j","Don Quijote","Miguel de Cervantes","Clásico adaptado / Aventuras",1],["a","Érase una vez","Naomi Muhn","Fantasía / Retelling (New Adult)",1],["a","El Orgullo del Dragón","Iria G. Parente y Selene M. Pascual","Fantasía romántica / Paranormal",0],["a","La Venganza del Unicornio","Iria G. Parente y Selene M. Pascual","Fantasía romántica / Paranormal",0],["a","El beso de la noche","Sherrilyn Kenyon","Romance paranormal",1],["a","Por unos demonios más","Kim Harrison","Fantasía urbana",1],["a","Sortilegio","María Zaragoza","Realismo mágico / Fantasía",1],["a","El libro maldito","Kaj Korkea-aho","Terror / Thriller psicológico",1],["a","No confíes en nadie","S. J. Watson","Thriller psicológico / Suspense",1],["a","Ola de calor","Richard Castle","Novela policíaca / Suspense",1],["a","Las joyas del paraíso","Donna Leon","Novela negra / Misterio",1],["a","Condenados","Glenn Cooper","Thriller histórico / Misterio",1],["a","Disidentes","Pedro Lizcano","Thriller / Intriga",1],["a","El cazador de destinos","Benjamín Serrano","Ciencia ficción / Fantasía",1],["a","Hija de la frontera","Asier Moreno Vizuete","Fantasía épica",1],["a","Susurros extraños","Víctor Sáenz Barrón","Misterio / Relatos",1],["a","La cuenta atrás para el verano","La Vecina Rubia","Narrativa contemporánea",1],["a","Idiotizadas","Moderna de Pueblo","Novela gráfica / Humor",1],["a","Viviendo la vida XL","Dianina XL","Biografía / Humor",0],["a","Por si las voces vuelven","Ángel Martín","Memorias / Salud mental",0],["a","El hombre en busca de sentido","Viktor Frankl","Ensayo / Psicología",1],["a","Hábitos atómicos","James Clear","Desarrollo personal",1],["a","Poeta condenado","Miguel Óscar Menassa","Poesía",1],["a","Los vampiros del crepúsculo","Konstantinos","Ensayo / Ocultismo",1],["a","Hamlet","William Shakespeare","Teatro / Tragedia clásica",1],["a","Simbiosis","Bruno Puelles","Ciencia ficción / Investigación",1],["a","El vidente","Rosario Jiménez Roque","Fantasía / Misterio",1],["a","Los primeros hijos. Morgana","Cristina Aparicio","Fantasía urbana / Misterio",1],["a","Viorel. Senda a la hechicería","D. O. Martin","Fantasía épica",1],["a","La redención de Agartha","Alberto S. Torner","Fantasía épica / Mitología",1],["a","El susurro de los errantes","Alberto S. Torner","Fantasía épica",1],["a","La princesa del imperio caído","J. M. Suárez","Fantasía romántica (Romantasy)",1],["a","El príncipe del imperio caído","J. M. Suárez","Fantasía romántica (Romantasy)",1],["a","Relatos encantados: Medianoche junto al fuego","VV. AA.","Antología / Fantasía y terror",1],["i","The Woman in White","Wilkie Collins","Misterio / Lectura graduada",1,"EN"],["i","A Foreigner in Australia","Fiona Smith","Lectura graduada",1,"EN"],["i","Pride and Prejudice","Jane Austen (adapt.)","Clásico adaptado",1,"EN"],["i","The Chrysalids","John Wyndham","Ciencia ficción adaptada",1,"EN"],["i","Forget to Remember","Alan Maley","Misterio / Lectura graduada",1,"EN"],["i","The Verger","W. Somerset Maugham","Relato adaptado",1,"EN"],["i","A Christmas Carol","Charles Dickens","Clásico adaptado",1,"EN"],["i","Tales of Mystery and Imagination","Edgar Allan Poe","Terror / Clásico adaptado",1,"EN"],["i","Dracula","Bram Stoker","Terror gótico adaptado",1,"EN"],["i","Romeo and Juliet","William Shakespeare","Teatro adaptado",1,"EN"],["i","La reine Margot","Alexandre Dumas (adapt.)","Novela histórica adaptada",1,"FR"],["i","Le cadeau-surprise","Valentine Balche","Lectura graduada",1,"FR"],["i","Les mystérieux","Catherine Favret","Misterio / Lectura graduada",1,"FR"],["i","Le Malade imaginaire","Molière","Teatro / Comedia",1,"FR"],["i","L'Avare","Molière","Teatro / Comedia",1,"FR"],["i","Diccionario Oxford Pocket","Oxford","Consulta / Diccionario bilingüe",1,"EN"],["n","Mariposas diurnas de la Gran Senda de Málaga","","Guía de naturaleza / Entomología",1],["n","Libélulas de la Gran Senda de Málaga y provincia","","Guía de naturaleza / Entomología",1],["n","Las aves de la Gran Senda de Málaga","","Guía de naturaleza / Ornitología",1],["n","Gastroturismo","","Turismo / Gastronomía",1],["n","Catálogo de especies: Jardín Botánico-Histórico La Concepción","","Botánica / Catálogo",1],["n","Acta Botánica Malacitana","","Revista científica / Botánica",1],["n","Cambio climático en el Mediterráneo español","","Divulgación científica / Oceanografía",1],["n","The Present State of Marine Ecosystems in the Spanish Mediterranean in a Climate Change Context","","Investigación científica / Ecología marina",1],["n","Manual de ordenación de montes de Andalucía","","Ingeniería forestal / Gestión ambiental",1],["j","Rebeldes","S. E. Hinton","Novela juvenil / Drama social",1],["j","El niño con el pijama de rayas","John Boyne","Ficción histórica / Drama",1]]</script>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const SEC={j:["Juvenil","--j"],a:["Joven adulto","--a"],i:["Idiomas · lecturas graduadas y consulta","--i"],n:["Naturaleza, ciencia y estudios locales","--n"]};
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+const key=e=>norm(e[1]).replace(/^((el|la|los|las|un|una|the|a|an|le|les)\s+|l')/,"");
+const orig=$("#data").textContent;let D=JSON.parse(orig),f="all",q="",ox=false,edit=false,dirty=false,ed=-1,art=null;
+function render(){
+$("#count").textContent=D.length+" títulos · "+D.filter(e=>e[4]).length+" disponibles para intercambio";
+$("#chips").innerHTML=[["all","Todos"],["j","Juvenil"],["a","Joven adulto"],["i","Idiomas"],["n","Naturaleza"]].map(([k,l])=>`<button class="chip${f==k?" on":""}" data-f="${k}">${l}</button>`).join("");
+const nq=norm(q);let h="";
+for(const k in SEC){if(f!="all"&&f!=k)continue;
+const L=D.map((e,i)=>({e,i})).filter(o=>o.e[0]==k&&(!ox||o.e[4])&&norm(o.e.slice(1,4).join(" ")).includes(nq));
+if(!L.length)continue;
+L.sort((a,b)=>(k=="i"&&a.e[5]!=b.e[5])?(a.e[5]=="EN"?-1:1):key(a.e).localeCompare(key(b.e),"es"));
+h+=`<section class="sec" style="--c:var(${SEC[k][1]})"><h2>${esc(SEC[k][0])}<span>${L.length} libros</span></h2><div class="grid">`+L.map(({e,i})=>`<div class="it"><i class="mk ${e[4]?"st":"dot"}" data-x="${i}"${edit?' style="cursor:pointer" title="Cambiar intercambio"':""}>${e[4]?"★":"●"}</i><div><div class="t">${e[5]?`<span class="lg">${e[5]}</span> `:""}${esc(e[1])}</div><div class="s">${esc(e[2])}${e[2]&&e[3]?" · ":""}${esc(e[3])}</div></div>${edit?`<span class="ac"><button data-e="${i}" title="Editar">✎</button><button data-d="${i}" title="Quitar">✕</button></span>`:""}</div>`).join("")+`</div></section>`;}
+$("#list").innerHTML=h||'<p class="empty">No hay libros que coincidan.</p>';
+$("#pub").disabled=!dirty;$("#edp").hidden=!edit;$("#tog").textContent=edit?"Cerrar edición":"Editar catálogo";}
+function clr(){ed=-1;["#ft","#fa","#fg"].forEach(s=>$(s).value="");$("#fx").checked=true;$("#fl").value="";$("#save").textContent="Añadir libro"}
+document.addEventListener("click",async ev=>{const t=ev.target,b=t.closest("button");
+if(t.closest(".mk")&&edit){const i=+t.closest(".mk").dataset.x;D[i][4]=D[i][4]?0:1;dirty=true;return render()}
+if(!b)return;const d=b.dataset;
+if(d.f){f=d.f;render()}
+else if(d.e!==undefined){ed=+d.e;const e=D[ed];$("#fs").value=e[0];$("#ft").value=e[1];$("#fa").value=e[2];$("#fg").value=e[3];$("#fx").checked=!!e[4];$("#fl").value=e[5]||"";$("#save").textContent="Guardar cambios";$("#edp").scrollIntoView({block:"center"})}
+else if(d.d!==undefined){D.splice(+d.d,1);dirty=true;clr();render()}
+else if(b.id=="tog"){edit=!edit;render()}
+else if(b.id=="save"){const ti=$("#ft").value.trim();if(!ti)return;const s=$("#fs").value,r=[s,ti,$("#fa").value.trim(),$("#fg").value.trim(),$("#fx").checked?1:0];if(s=="i"&&$("#fl").value)r.push($("#fl").value);ed>=0?D[ed]=r:D.push(r);dirty=true;clr();render()}
+else if(b.id=="dis"){D=JSON.parse(orig);dirty=false;clr();render()}
+else if(b.id=="pub"){$("#msg").textContent="Publicando…";try{
+const c=document.documentElement.cloneNode(true);c.querySelector("#data").textContent=JSON.stringify(D).replace(/</g,"\\u003c");
+["#list","#chips","#count","#msg"].forEach(s=>c.querySelector(s).textContent="");c.querySelector("#admin").hidden=true;c.querySelector("#edp").hidden=true;
+await art.publish("<!doctype html>"+c.outerHTML);dirty=false}catch(e){$("#msg").textContent="No se pudo publicar ("+(e.code||e.message||"error")+"). Recarga la página y vuelve a intentarlo."}}});
+$("#q").addEventListener("input",e=>{q=e.target.value;render()});$("#x").addEventListener("change",e=>{ox=e.target.checked;render()});
+render();
+(async()=>{try{const u=await claude.use("user"),a=await claude.use("artifact");if(u&&a&&await u.isOwner()){art=a;$("#admin").hidden=false}}catch(e){}})();
+</script></body></html>
