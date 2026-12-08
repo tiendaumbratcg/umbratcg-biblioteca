@@ -143,7 +143,7 @@ function render(){
   list.innerHTML=res.slice(0,limit).map(d=>{
     const badge=d.etiqueta?'<span class="badge">'+esc(BAD[d.etiqueta]||d.etiqueta)+'</span>':'';
     const estimated=d.estado_precio==='Estimado'?'<span class="badge">Estimado</span>':(d.estado_precio==='Orientativo'?'<span class="badge">Orientativo</span>':'');
-    const src=d.imagen_url?esc(d.imagen_url):fallback;
+    const src=d.imagen_url?'https://wsrv.nl/?url='+encodeURIComponent(d.imagen_url):fallback;
     const author=d.autor_editorial||d.categoria||'';
     const color=COL[d.categoria_idx]||'var(--accent)';
     return '<li class="item" style="--c:'+color+'"><img class="thumb" src="'+src+'" alt="Portada de '+esc(d.titulo)+'" referrerpolicy="no-referrer" loading="lazy" onerror="this.onerror=null;this.src=document.querySelector(\'.hero img\').src"><div class="details"><h3>'+esc(d.titulo)+'</h3><div class="meta">'+esc(author)+badge+'</div><div class="price">'+fmt(d.precio)+estimated+'</div></div></li>';
