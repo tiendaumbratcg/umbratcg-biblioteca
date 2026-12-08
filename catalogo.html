@@ -146,7 +146,7 @@ function render(){
     const src=d.imagen_url?esc(d.imagen_url):fallback;
     const author=d.autor_editorial||d.categoria||'';
     const color=COL[d.categoria_idx]||'var(--accent)';
-    return '<li class="item" style="--c:'+color+'"><img class="thumb" src="'+src+'" alt="Portada de '+esc(d.titulo)+'" loading="lazy" onerror="this.onerror=null;this.src=document.querySelector(\'.hero img\').src"><div class="details"><h3>'+esc(d.titulo)+'</h3><div class="meta">'+esc(author)+badge+'</div><div class="price">'+fmt(d.precio)+estimated+'</div></div></li>';
+    return '<li class="item" style="--c:'+color+'"><img class="thumb" src="'+src+'" alt="Portada de '+esc(d.titulo)+'" referrerpolicy="no-referrer" loading="lazy" onerror="this.onerror=null;this.src=document.querySelector(\'.hero img\').src"><div class="details"><h3>'+esc(d.titulo)+'</h3><div class="meta">'+esc(author)+badge+'</div><div class="price">'+fmt(d.precio)+estimated+'</div></div></li>';
   }).join('')||'<li class="empty">No encontramos nada con esa búsqueda. Prueba con otra palabra o pregúntanos en la tienda: quizá podamos encargarlo.</li>';
   $('more').hidden=res.length<=limit;
   if(res.length>limit)$('more').textContent='Cargar más ('+(res.length-limit)+' restantes)';
