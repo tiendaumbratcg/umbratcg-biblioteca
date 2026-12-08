@@ -10,6 +10,7 @@
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 .hero{background:var(--hero);color:#fff;padding:28px 20px 22px;border-radius:0 0 22px 22px;max-width:960px;margin:0 auto}
+.back{display:inline-flex;align-items:center;gap:6px;margin-bottom:14px;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.12);color:#fff;text-decoration:none;font:600 13px Poppins,system-ui,sans-serif}
 .hero small{color:#F2A541;font:600 12px Poppins,system-ui,sans-serif;letter-spacing:.08em}
 .hero h1{margin:6px 0 4px;font:700 clamp(28px,7vw,44px)/1.1 Poppins,system-ui,sans-serif}
 .hero p{margin:0;color:#D8DCE6}
@@ -38,7 +39,10 @@ main{max-width:960px;margin:0 auto;padding:16px}
 #msg{color:var(--mut);font-size:14px;margin:8px 0 0}
 @media print{.bar,#admin{display:none}.hero{border-radius:0}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style></head><body>
-<header class="hero"><small>LIBROS DISPONIBLES PARA LEER</small><h1>Biblioteca Ambulante</h1><p id="count"></p></header>
+<header class="hero">
+  <a class="back" href="index.html">← Volver al inicio</a>
+  <small>LIBROS DISPONIBLES PARA LEER</small><h1>Biblioteca Ambulante</h1><p id="count"></p>
+</header>
 <main>
 <div class="bar"><input id="q" type="search" placeholder="Buscar por título, autor o género"><div id="chips"></div>
 <label><input type="checkbox" id="x"> Solo los de intercambio</label></div>
