@@ -58,7 +58,21 @@ a:focus-visible,summary:focus-visible,button:focus-visible,input:focus-visible{o
 .addr{margin:36px 0 28px;padding:18px 20px;border:1px solid var(--line);border-radius:16px;background:var(--surface);display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}
 .addr b{display:block;font:800 18px Bitter,Georgia,serif}.addr span{color:var(--mute)}
 .addr div:last-child{display:flex;gap:10px;flex-wrap:wrap}
-.wrap>.back{margin-top:18px}</style>
+.wrap>.back{margin-top:18px}
+/* Visor ampliado de imágenes de producto */
+.thumb{cursor:zoom-in}
+.lightbox-trigger{cursor:zoom-in}
+.lightbox-trigger:focus-visible{outline:3px solid var(--accent,#6d3df0);outline-offset:3px}
+.image-lightbox{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(12,8,25,.88);backdrop-filter:blur(5px)}
+.image-lightbox.is-open{display:flex}
+.image-lightbox__panel{position:relative;max-width:min(94vw,1100px);max-height:92vh;display:flex;align-items:center;justify-content:center}
+.image-lightbox__image{display:block;max-width:100%;max-height:88vh;width:auto;height:auto;object-fit:contain;border-radius:12px;box-shadow:0 18px 70px rgba(0,0,0,.45);background:#fff}
+.image-lightbox__close{position:absolute;top:-15px;right:-15px;width:42px;height:42px;border:0;border-radius:50%;background:#fff;color:#1a1233;font-size:27px;line-height:1;cursor:pointer;box-shadow:0 4px 18px #0005}
+.image-lightbox__caption{position:absolute;left:0;right:0;bottom:-30px;color:#fff;text-align:center;font:600 14px/1.3 Arial,sans-serif}
+body.lightbox-open{overflow:hidden}
+@media(max-width:600px){.image-lightbox{padding:14px}.image-lightbox__image{max-width:94vw;max-height:82vh}.image-lightbox__close{top:-12px;right:-5px}}
+
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -145,7 +159,7 @@ function render(){
     const author=d.autor_editorial||d.categoria||'';
     const color=COL[d.categoria_idx]||'var(--accent)';
     const band=d.banda>=0?BL[d.banda]:'';
-    return '<li class="item" style="--c:'+color+'"><img class="thumb" src="'+src+'" alt="Portada de '+esc(d.titulo)+'" loading="lazy" onerror="this.onerror=null;this.src=document.querySelector(\'.hero img\').src"><div class="details"><h3>'+esc(d.titulo)+'</h3><div class="meta">'+esc(author)+badge+'</div>'+(band?'<div class="price">Tramo orientativo: '+band+'</div>':'')+'</div></li>';
+    return '<li class="item" style="--c:'+color+'"><img class="thumb" role="button" tabindex="0" title="Ampliar imagen" src="'+src+'" alt="Portada de '+esc(d.titulo)+'" loading="lazy" onerror="this.onerror=null;this.src=document.querySelector(\'.hero img\').src"><div class="details"><h3>'+esc(d.titulo)+'</h3><div class="meta">'+esc(author)+badge+'</div>'+(band?'<div class="price">Tramo orientativo: '+band+'</div>':'')+'</div></li>';
   }).join('')||'<li class="empty">No encontramos nada con esa búsqueda. Prueba con otra palabra o pregúntanos en la tienda: quizá podamos encargarlo.</li>';
   $('more').hidden=res.length<=limit;
   if(res.length>limit)$('more').textContent='Cargar más ('+(res.length-limit)+' restantes)';
@@ -174,5 +188,63 @@ fetch('productos.json').then(response=>{
   $('more').hidden=true;
 });
 </script>
+
+<div class="image-lightbox" id="catalog-image-lightbox" role="dialog" aria-modal="true" aria-label="Imagen ampliada" aria-hidden="true">
+  <div class="image-lightbox__panel">
+    <button class="image-lightbox__close" type="button" aria-label="Cerrar imagen">&times;</button>
+    <img class="image-lightbox__image" alt="">
+    <div class="image-lightbox__caption"></div>
+  </div>
+</div>
+<script>
+(function(){
+  const modal=document.getElementById('catalog-image-lightbox');
+  if(!modal)return;
+  const large=modal.querySelector('.image-lightbox__image');
+  const caption=modal.querySelector('.image-lightbox__caption');
+  const close=modal.querySelector('.image-lightbox__close');
+  let previous=null;
+
+  function openViewer(img){
+    const src=img.currentSrc || img.src;
+    if(!src || src==='data:,')return;
+    previous=img;
+    large.src=src;
+    large.alt=img.alt||'Imagen del producto';
+    caption.textContent=img.alt||'';
+    modal.classList.add('is-open');
+    modal.setAttribute('aria-hidden','false');
+    document.body.classList.add('lightbox-open');
+    close.focus();
+  }
+
+  function closeViewer(){
+    modal.classList.remove('is-open');
+    modal.setAttribute('aria-hidden','true');
+    document.body.classList.remove('lightbox-open');
+    large.removeAttribute('src');
+    if(previous)previous.focus();
+  }
+
+  document.addEventListener('click',function(event){
+    const img=event.target.closest && event.target.closest('img.thumb');
+    if(img){openViewer(img);return;}
+    if(event.target===modal || event.target===close)closeViewer();
+  });
+
+  document.addEventListener('keydown',function(event){
+    if(modal.classList.contains('is-open')){
+      if(event.key==='Escape'){event.preventDefault();closeViewer();}
+      return;
+    }
+    const img=event.target.closest && event.target.closest('img.thumb');
+    if(img && (event.key==='Enter' || event.key===' ')){
+      event.preventDefault();
+      openViewer(img);
+    }
+  });
+})();
+</script>
+
 </body>
 </html>
