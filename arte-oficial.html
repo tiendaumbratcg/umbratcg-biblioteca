@@ -4,62 +4,206 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Arte oficial de tus mangas y animes favoritos | Umbra TCG</title>
-<meta name="description" content="Pide en Umbra TCG piezas de arte ART CUT creadas a partir de publicaciones oficiales de anime y manga japonesas.">
+<meta name="description" content="Descubre ART CUT en Umbra TCG: arte coleccionable elaborado a partir de publicaciones oficiales japonesas de anime y manga.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:wght@400;700;800&family=Figtree:wght@400;600;700&display=swap">
 <style>
 :root{--bg:#f1eefb;--surface:#fff;--ink:#1a1233;--mute:#5d5680;--line:#d9d2f0;--accent:#6d3df0;--glow:rgba(139,92,246,.18)}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(900px 500px at 15% -5%,var(--glow),transparent 70%),var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(900px 500px at 15% -5%,var(--glow),transparent 70%),var(--bg);color:var(--ink);font:16px/1.6 Figtree,system-ui,sans-serif}
 .wrap{max-width:1050px;margin:auto;padding:22px 18px 56px}
 .back{display:inline-block;margin:0 0 18px;padding:11px 16px;border:2px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);font-weight:700;text-decoration:none}
 .back:hover{border-color:var(--accent);color:var(--accent)}
 .hero,.panel{background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 8px 28px rgba(36,19,74,.07)}
-.hero img{display:block;width:100%;height:auto}
-header{padding:28px 26px 24px;text-align:center}h1{font:800 clamp(28px,5vw,44px)/1.1 Bitter,Georgia,serif;margin:0 0 12px}header p{max-width:760px;margin:0 auto;color:var(--mute);font-size:17px}
-.intro{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0}
-.panel{padding:20px}.panel h2{font:800 22px Bitter,Georgia,serif;margin:0 0 10px}.panel p{margin:0 0 10px}.panel ul{margin:8px 0 0;padding-left:20px}
+.hero>img{display:block;width:100%;height:auto}
+header{padding:27px 26px 25px;text-align:center}
+h1{font:800 clamp(28px,5vw,44px)/1.1 Bitter,Georgia,serif;margin:0 0 12px}
+header p{max-width:780px;margin:0 auto;color:var(--mute);font-size:17px}
+.panel{padding:24px;margin-top:18px}
+h2{font:800 25px/1.2 Bitter,Georgia,serif;margin:0 0 12px}
+.panel p{margin:0 0 12px}
+.lead{font-size:17px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+.step{border:1px solid var(--line);border-radius:16px;background:#faf9ff;padding:15px;display:flex;flex-direction:column}
+.step .number{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#17112c;color:#f0bd4b;font-weight:800;margin-bottom:10px}
+.step h3{font:700 18px Bitter,Georgia,serif;margin:0 0 8px}
+.step p{font-size:15px;margin:0 0 13px}
+.step img{width:100%;height:190px;object-fit:contain;background:#fff;border-radius:10px;border:1px solid var(--line);margin-top:auto}
+.benefits{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:16px}
+.benefit{padding:14px;border:1px solid var(--line);border-radius:13px;background:#faf9ff}
+.benefit strong{display:block;margin-bottom:4px;color:#33205f}
+.listing{padding:24px}
+.listing h2{margin-bottom:6px}
+.listing>p{color:var(--mute);margin:0 0 18px}
 .feature{width:100%;height:auto;display:block;border-radius:12px;border:1px solid var(--line)}
-.listing{margin-top:18px;padding:24px}.listing h2{font:800 26px Bitter,Georgia,serif;margin:0 0 6px}.listing>p{color:var(--mute);margin:0 0 18px}
-.titles{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:9px;list-style:none;padding:0;margin:0}
+.note{font-size:13px;color:var(--mute);margin:12px 2px 0}
+.titles{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:9px;list-style:none;padding:0;margin:18px 0 0}
 .titles li{padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:#faf9ff;font-weight:600}
 .cta{margin-top:18px;padding:22px;border-radius:18px;background:#17112c;color:#fff;text-align:center}
-.cta h2{font:800 24px Bitter,Georgia,serif;margin:0 0 8px}.cta p{margin:0 auto 15px;max-width:700px;color:#e5defc}
+.cta h2{margin:0 0 8px}.cta p{margin:0 auto 15px;max-width:700px;color:#e5defc}
 .btn{display:inline-block;padding:12px 18px;border-radius:999px;background:#fff;color:#24134a;text-decoration:none;font-weight:700}
-.note{font-size:13px;color:var(--mute);margin:14px 2px 0}
-@media(max-width:700px){.intro{grid-template-columns:1fr}header{padding:22px 18px}.panel,.listing{padding:17px}.titles{grid-template-columns:1fr 1fr;gap:7px}.titles li{font-size:14px;padding:9px}}
-@media(max-width:390px){.titles{grid-template-columns:1fr}}
+
+.series-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin-top:18px}
+.series-card{display:grid;grid-template-columns:minmax(120px,42%) 1fr;gap:14px;align-items:center;padding:13px;border:1px solid var(--line);border-radius:15px;background:#faf9ff;min-width:0}
+.series-card img{width:100%;height:190px;object-fit:contain;background:#fff;border-radius:10px;border:1px solid var(--line)}
+.series-card h3{font:700 18px Bitter,Georgia,serif;margin:0 0 8px}
+.series-card p{font-size:14px;margin:0 0 6px}
+.price-table-wrap{overflow-x:auto}
+.price-table{width:100%;border-collapse:collapse;margin-top:14px}
+.price-table th,.price-table td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line)}
+.price-table th{background:#f4f0ff;color:#33205f;font-weight:800}
+.price-table td:last-child{font-weight:800;white-space:nowrap}
+@media(max-width:700px){.series-grid{grid-template-columns:1fr}.series-card{grid-template-columns:115px 1fr}.series-card img{height:160px}.price-table th,.price-table td{padding:10px 8px;font-size:14px}}
+
+@media(max-width:700px){header{padding:22px 18px}.panel,.listing{padding:17px}.steps{grid-template-columns:1fr}.step img{height:210px}.benefits{grid-template-columns:1fr}}
 </style>
 </head>
 <body><main class="wrap">
 <a class="back" href="index.html">← Volver al inicio</a>
 <section class="hero">
-<img src="arte-oficial/artcut-como-funciona.png" alt="ARTCUT Japanime Art Gallery: proceso de transformación de páginas oficiales de anime y manga en arte coleccionable">
+<img src="arte-oficial/japanime-artcut-portada.png" alt="Japanime Art Gallery ART CUT: transforma publicaciones oficiales de anime y manga en arte coleccionable">
 <header>
 <h1>Arte oficial de tus mangas y animes favoritos</h1>
 <p>Descubre ART CUT: piezas de arte coleccionables creadas a partir de publicaciones oficiales japonesas de anime y manga.</p>
 </header>
 </section>
-<section class="intro">
-<article class="panel">
+
+<section class="panel">
 <h2>¿Qué es ART CUT?</h2>
-<p>ART CUT transforma páginas de publicaciones originales y oficiales de anime y manga en piezas de arte coleccionables. Cada página se procesa y se conserva cuidadosamente como una obra de arte.</p>
-<p>Se utilizan publicaciones oficiales legítimas de segunda mano, distribuidas oficialmente. Cada pieza incluye un soporte, por lo que está lista para exhibir y no necesita marco.</p>
-</article>
-<article class="panel">
-<h2>Una pieza lista para exhibir</h2>
-<img class="feature" src="arte-oficial/artcut-titulos-destacados.png" alt="Ejemplos de piezas ART CUT de Dragon Ball Z, Naruto y My Hero Academia">
-<p class="note">Las imágenes muestran ejemplos del tipo de producto y presentación ART CUT.</p>
-</article>
+<p class="lead">ART CUT da una nueva vida a páginas originales de manga y publicaciones japonesas oficiales, convirtiéndolas en piezas de arte listas para coleccionar y exhibir.</p>
+<p>En lugar de reproducir una ilustración, se parte de publicaciones legítimas de segunda mano. Sus páginas se seleccionan y se preparan cuidadosamente para conservar su carácter original y presentar cada diseño como una pequeña obra de arte.</p>
+<p>El resultado es una pieza con personalidad, ideal para decorar tu espacio, ampliar tu colección o hacer un regalo a cualquier fan del anime y el manga.</p>
 </section>
-<section class="panel listing">
-<h2>¿De qué series puedes pedir?</h2>
-<p>Estos son algunos de los títulos disponibles para encargar:</p>
-<ul class="titles"><li>Dragon Ball</li>\n<li>Attack on Titan</li>\n<li>Demon Slayer</li>\n<li>My Hero Academia</li>\n<li>One Piece</li>\n<li>Frieren: Beyond Journey's End</li>\n<li>JoJo's Bizarre Adventure</li>\n<li>NARUTO</li>\n<li>Initial D</li>\n<li>Haikyu!!</li>\n<li>Tokyo Ghoul</li>\n<li>My Neighbor Totoro</li>\n<li>Spirited Away</li>\n<li>Howl's Moving Castle</li>\n<li>Princess Mononoke</li>\n<li>Ponyo</li>\n<li>Neon Genesis Evangelion</li>\n<li>Fullmetal Alchemist</li>\n<li>Chiikawa</li>\n<li>Uma Musume: Pretty Derby</li>\n<li>Granblue Fantasy</li>\n<li>Final Fantasy VII</li>\n<li>Hatsune Miku</li>\n<li>The Apothecary Diaries</li>\n<li>Dorohedoro</li>\n<li>Magic: The Gathering</li></ul>
-<div class="cta">
-<h2>¡Y hay muchos más!</h2>
-<p>El catálogo completo es muy amplio y esta lista no recoge todas las opciones. Te animamos a venir a Umbra TCG para echar un vistazo al catálogo completo disponible y descubrir todos los diseños.</p>
-<a class="btn" href="https://www.instagram.com/tiendaumbratcg/" target="_blank" rel="noopener noreferrer">Consultar por Instagram</a>
+
+<section class="panel">
+<h2>¿Cómo se crea una pieza ART CUT?</h2>
+<p>El proceso se puede entender en tres pasos:</p>
+<div class="steps">
+<article class="step">
+<span class="number">1</span>
+<h3>Fuente oficial</h3>
+<p>Se utilizan publicaciones japonesas originales y legítimas, distribuidas oficialmente. Cada pieza parte de material auténtico, no de una impresión o reproducción.</p>
+<img src="arte-oficial/paso-1-fuente-oficial.png" alt="Página de manga procedente de una publicación original">
+</article>
+<article class="step">
+<span class="number">2</span>
+<h3>Preparación y conservación</h3>
+<p>Las páginas se seleccionan, procesan y conservan con cuidado para destacar la ilustración y convertirla en una pieza coleccionable.</p>
+<img src="arte-oficial/paso-2-preservacion.png" alt="Ejemplos de ilustraciones ART CUT preparadas y conservadas">
+</article>
+<article class="step">
+<span class="number">3</span>
+<h3>Lista para exhibir</h3>
+<p>Cada pieza incluye un soporte para colocarla y mostrarla directamente. No necesitas comprar un marco ni preparar nada más.</p>
+<img src="arte-oficial/paso-3-listo-exhibir.png" alt="Pieza ART CUT con soporte, lista para exhibir">
+</article>
 </div>
-<p class="note">La disponibilidad de diseños y títulos puede variar según el catálogo vigente.</p>
+</section>
+
+<section class="panel">
+<h2>¿Por qué ART CUT encanta a los fans?</h2>
+<div class="benefits">
+<div class="benefit"><strong>Arte original y con historia</strong> Cada pieza procede de una publicación oficial japonesa y conserva el encanto del material impreso.</div>
+<div class="benefit"><strong>Una forma diferente de coleccionar</strong> Lleva a tus personajes y series favoritos más allá de las cartas, figuras y pósteres habituales.</div>
+<div class="benefit"><strong>Listo para decorar</strong> Incluye su propio soporte, así que puedes colocarlo en una estantería, escritorio o vitrina sin necesidad de marco.</div>
+<div class="benefit"><strong>Un regalo especial</strong> Una opción original para sorprender a cualquier persona apasionada por el manga y el anime.</div>
+</div>
+</section>
+
+
+<section class="panel">
+<h2>Certificado de Japanime Art Gallery</h2>
+<p class="lead">Cada pieza ART CUT viene acompañada de un certificado de Japanime Art Gallery, que identifica el producto y aporta un detalle especial a la presentación.</p>
+</section>
+
+<section class="panel">
+<h2>Ejemplos de series y formatos</h2>
+<p>Estos son algunos ejemplos de piezas y tamaños. El formato disponible puede variar según la ilustración y el título.</p>
+<div class="series-grid">
+<article class="series-card">
+<img src="arte-oficial/serie-dragon-ball-b4-libro.png" alt="Ejemplo ART CUT de Dragon Ball en formato libro B4">
+<div><h3>Dragon Ball</h3><p><strong>Ejemplo:</strong> Tipo libro B4</p><p><strong>Medidas:</strong> 25,7 × 36,4 cm</p></div>
+</article>
+<article class="series-card">
+<img src="arte-oficial/serie-attack-on-titan-a4.png" alt="Ejemplo ART CUT de Attack on Titan en formato A4">
+<div><h3>Attack on Titan</h3><p><strong>Ejemplo:</strong> A4</p><p><strong>Medidas:</strong> 21 × 29,7 cm</p></div>
+</article>
+<article class="series-card">
+<img src="arte-oficial/serie-demon-slayer-a3-libro.png" alt="Ejemplo ART CUT de Demon Slayer en formato libro A3">
+<div><h3>Demon Slayer</h3><p><strong>Ejemplo:</strong> Tipo libro A3</p><p><strong>Medidas:</strong> 29,7 × 42 cm</p></div>
+</article>
+<article class="series-card">
+<img src="arte-oficial/serie-my-hero-academia-inch.png" alt="Ejemplo ART CUT de My Hero Academia en formato Inch">
+<div><h3>My Hero Academia</h3><p><strong>Ejemplo:</strong> Inch</p><p><strong>Medidas:</strong> formato en pulgadas; dimensiones exactas pendientes de confirmar.</p></div>
+</article>
+<article class="series-card">
+<img src="arte-oficial/serie-one-piece-b4.png" alt="Ejemplo ART CUT de One Piece en formato B4">
+<div><h3>One Piece</h3><p><strong>Ejemplo:</strong> B4</p><p><strong>Medidas:</strong> 25,7 × 36,4 cm</p></div>
+</article>
+</div>
+</section>
+
+<section class="panel">
+<h2>Precios orientativos según tamaño</h2>
+<p>El precio depende del formato elegido. Los importes de abajo convierten los precios facilitados en yenes a euros y añaden un 21&nbsp;%.</p>
+<div class="price-table-wrap">
+<table class="price-table">
+<thead><tr><th>Formato</th><th>Medidas aproximadas</th><th>Precio</th></tr></thead>
+<tbody>
+<tr><td>Inch</td><td>Formato en pulgadas (medidas exactas por confirmar)</td><td>38,12 €</td></tr>
+<tr><td>A4</td><td>21 × 29,7 cm</td><td>44,22 €</td></tr>
+<tr><td>B4</td><td>25,7 × 36,4 cm</td><td>50,32 €</td></tr>
+<tr><td>Tipo libro B4</td><td>25,7 × 36,4 cm</td><td>57,18 €</td></tr>
+<tr><td>Tipo libro A3</td><td>29,7 × 42 cm</td><td>66,33 €</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note">Cálculo orientativo realizado con un cambio de 1 JPY = 0,005728 € (11/12/2026), más el 21&nbsp;%. El precio final puede variar si cambia el tipo de cambio o el proveedor.</p>
+</section>
+
+<section class="panel listing">
+<h2>¿Qué series puedes pedir?</h2>
+<p>Estos son algunos de los títulos que puedes consultar. Si buscas otro, pregúntanos: el catálogo es amplio.</p>
+<ul class="titles">
+<li>Dragon Ball</li>
+<li>Attack on Titan</li>
+<li>Demon Slayer</li>
+<li>My Hero Academia</li>
+<li>One Piece</li>
+<li>Frieren: Beyond Journey&#x27;s End</li>
+<li>JoJo&#x27;s Bizarre Adventure</li>
+<li>NARUTO</li>
+<li>Initial D</li>
+<li>Haikyu!!</li>
+<li>Tokyo Ghoul</li>
+<li>My Neighbor Totoro</li>
+<li>Spirited Away</li>
+<li>Howl&#x27;s Moving Castle</li>
+<li>Princess Mononoke</li>
+<li>Ponyo</li>
+<li>Neon Genesis Evangelion</li>
+<li>Fullmetal Alchemist</li>
+<li>Chiikawa</li>
+<li>Uma Musume: Pretty Derby</li>
+<li>Granblue Fantasy</li>
+<li>Final Fantasy VII</li>
+<li>Hatsune Miku</li>
+<li>The Apothecary Diaries</li>
+<li>Dorohedoro</li>
+<li>Magic: The Gathering</li>
+</ul>
+</section>
+
+<section class="panel listing">
+<h2>Títulos destacados</h2>
+<img class="feature" src="arte-oficial/artcut-titulos-destacados.png" alt="Ejemplos de títulos ART CUT: Dragon Ball Z, Naruto y My Hero Academia">
+<p class="note">Estos son solo algunos ejemplos de los diseños y títulos que puedes encontrar.</p>
+<h2 style="margin-top:24px">¿Buscas tu serie favorita?</h2>
+<p>El catálogo incluye muchos más títulos de anime, manga y otras franquicias. La disponibilidad puede variar, así que lo mejor es consultarnos o venir a Umbra TCG para descubrir las opciones disponibles.</p>
+<div class="cta">
+<h2>¡Ven a descubrir ART CUT!</h2>
+<p>Acércate a Umbra TCG y echa un vistazo al catálogo. Si buscas una serie o personaje concreto, pregúntanos y te ayudaremos a comprobar las opciones disponibles.</p>
+<a class="btn" href="https://www.instagram.com/tiendaumbratcg/" target="_blank" rel="noopener noreferrer">Consultar por Instagram ↗</a>
+</div>
 </section>
 </main></body></html>
